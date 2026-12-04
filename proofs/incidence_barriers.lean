@@ -83,6 +83,7 @@ theorem k23_free_primes {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : (1 : ℝ) / 3
   have hprod_le_d : ∏ p ∈ S, p ≤ d := Nat.le_of_dvd (by omega) hprod_dvd
   have hprod_lt_n : (∏ p ∈ S, (p : ℝ)) < (n : ℝ) := by
     have hnat : ∏ p ∈ S, p < n := lt_of_le_of_lt hprod_le_d hdn
+    rw [← Nat.cast_prod]
     exact_mod_cast hnat
   -- Every `p ∈ S` satisfies `n^(1/3) ≤ n^ε < p`.
   have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
@@ -97,10 +98,23 @@ theorem k23_free_primes {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : (1 : ℝ) / 3
     exact lt_of_le_of_lt h1 (Finset.mem_filter.mp hp).2.2.1
   have hS_nonempty : S.Nonempty := Finset.card_pos.mp (by omega)
   have hpow_lt_prod : ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ S.card < ∏ p ∈ S, (p : ℝ) := by
-    calc ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ S.card
-        = ∏ _p ∈ S, (n : ℝ) ^ ((1 : ℝ) / 3) := (Finset.prod_const _).symm
-      _ < ∏ p ∈ S, (p : ℝ) :=
-          Finset.prod_lt_prod_of_nonempty (fun _ _ => hr_pos) hr_lt_p hS_nonempty
+    have hgen : ∀ T : Finset ℕ, T.Nonempty → (∀ p ∈ T, (n : ℝ) ^ ((1 : ℝ) / 3) < (p : ℝ)) →
+        ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ T.card < ∏ p ∈ T, (p : ℝ) := by
+      intro T
+      induction T using Finset.induction_on with
+      | empty => intro hne; exact absurd hne Finset.not_nonempty_empty
+      | @insert a s ha ih =>
+        intro _ hlt
+        rw [Finset.card_insert_of_notMem ha, pow_succ', Finset.prod_insert ha]
+        have ha_lt : (n : ℝ) ^ ((1 : ℝ) / 3) < (a : ℝ) := hlt a (Finset.mem_insert_self a s)
+        by_cases hs : s.Nonempty
+        · have hs_lt := ih hs (fun q hq => hlt q (Finset.mem_insert_of_mem hq))
+          have hpow_pos : 0 < ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ s.card := pow_pos hr_pos _
+          have ha_pos : 0 < (a : ℝ) := lt_trans hr_pos ha_lt
+          exact mul_lt_mul'' ha_lt hs_lt (le_of_lt hr_pos) (le_of_lt hpow_pos)
+        · rw [Finset.not_nonempty_iff_eq_empty.mp hs]
+          simpa using ha_lt
+    exact hgen S hS_nonempty hr_lt_p
   have hpow3_le : ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ (3 : ℕ) ≤ ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ S.card :=
     pow_le_pow_right₀ hr_ge1 hcard3
   have hpow3_eq : ((n : ℝ) ^ ((1 : ℝ) / 3)) ^ (3 : ℕ) = (n : ℝ) := by

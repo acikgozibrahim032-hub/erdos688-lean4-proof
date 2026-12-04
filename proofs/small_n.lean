@@ -97,8 +97,8 @@ private lemma epsilonFunction_eq_log_two_div_log {n : ℕ} (hn : 2 ≤ n)
   · by_contra hlt
     push Not at hlt
     set ε₀ := (epsilonFunction n + Real.log 2 / Real.log (n : ℝ)) / 2
-    have hε₀_lt : ε₀ < Real.log 2 / Real.log (n : ℝ) := by push_cast; linarith
-    have hε₀_gt : epsilonFunction n < ε₀ := by push_cast; linarith
+    have hε₀_lt : ε₀ < Real.log 2 / Real.log (n : ℝ) := by dsimp only [ε₀]; linarith
+    have hε₀_gt : epsilonFunction n < ε₀ := by dsimp only [ε₀]; linarith
     have hle : ε₀ ≤ epsilonFunction n :=
       le_csSup (bddAbove_erdos688Prop hn) (hlo ε₀ hε₀_lt)
     linarith
@@ -190,7 +190,7 @@ private lemma noCover_sound {n : ℕ} :
       rcases hcov m hm1 hmn with ⟨pr, hpr, hmod⟩ | ⟨q, hq, hmod⟩
       · exact Or.inl ⟨pr, List.mem_cons_of_mem _ hpr, hmod⟩
       · rcases List.mem_cons.mp hq with rfl | htl
-        · exact Or.inl ⟨(p, a p % p), List.mem_cons_self .., hmod.symm⟩
+        · exact Or.inl ⟨(q, a q % q), List.mem_cons_self .., hmod.symm⟩
         · exact Or.inr ⟨q, htl, hmod⟩
 
 private theorem noCover_4_ok : noCover 4 [2, 3] [] = true := by decide +kernel
@@ -199,15 +199,15 @@ private theorem noCover_10_ok : noCover 10 [2, 3, 5, 7] [] = true := by decide +
 
 private lemma prime_le_4 {p : ℕ} (hp : p.Prime) (hle : p ≤ 4) : p ∈ ([2, 3] : List ℕ) := by
   have h2 := hp.two_le
-  interval_cases p <;> simp_all [Nat.Prime]
+  interval_cases p <;> first | decide | (exfalso; revert hp; decide)
 
 private lemma prime_le_6 {p : ℕ} (hp : p.Prime) (hle : p ≤ 6) : p ∈ ([2, 3, 5] : List ℕ) := by
   have h2 := hp.two_le
-  interval_cases p <;> simp_all [Nat.Prime]
+  interval_cases p <;> first | decide | (exfalso; revert hp; decide)
 
 private lemma prime_le_10 {p : ℕ} (hp : p.Prime) (hle : p ≤ 10) : p ∈ ([2, 3, 5, 7] : List ℕ) := by
   have h2 := hp.two_le
-  interval_cases p <;> simp_all [Nat.Prime]
+  interval_cases p <;> first | decide | (exfalso; revert hp; decide)
 
 theorem not_erdos688Prop_four (ε : ℝ) : ¬ Erdos688Prop 4 ε := by
   rintro ⟨a, ha⟩
@@ -248,116 +248,116 @@ private theorem noCover_8_odd : noCover 8 [3, 5, 7] [] = true := by decide +kern
 private theorem noCover_9_odd : noCover 9 [3, 5, 7] [] = true := by decide +kernel
 
 private lemma odd_prime_le_3 {p : ℕ} (hp : p.Prime) (hgt : 2 < p) (hle : p ≤ 3) :
-    p ∈ ([3] : List ℕ) := by interval_cases p <;> simp_all [Nat.Prime]
+    p ∈ ([3] : List ℕ) := by interval_cases p <;> first | decide | (exfalso; revert hp; decide)
 
 private lemma odd_prime_le_5 {p : ℕ} (hp : p.Prime) (hgt : 2 < p) (hle : p ≤ 5) :
-    p ∈ ([3, 5] : List ℕ) := by interval_cases p <;> simp_all [Nat.Prime]
+    p ∈ ([3, 5] : List ℕ) := by interval_cases p <;> first | decide | (exfalso; revert hp; decide)
 
 private lemma odd_prime_le_9 {p : ℕ} (hp : p.Prime) (hgt : 2 < p) (hle : p ≤ 9) :
-    p ∈ ([3, 5, 7] : List ℕ) := by interval_cases p <;> simp_all [Nat.Prime]
+    p ∈ ([3, 5, 7] : List ℕ) := by interval_cases p <;> first | decide | (exfalso; revert hp; decide)
 
 theorem epsilonFunction_three : epsilonFunction 3 = Real.log 2 / Real.log 3 := by
-  refine epsilonFunction_eq_log_two_div_log (by omega) ?_ ?_
+  refine epsilonFunction_eq_log_two_div_log (n := 3) (by omega) ?_ ?_
   · intro ε hε
-    have hpow : (3 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (by omega) hε
+    have hpow : (3 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (n := 3) (by omega) hε
     refine ⟨fun p => if p = 2 then 1 else 2, fun m hm1 hm3 => ?_⟩
     interval_cases m
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
   · rintro ⟨a, ha⟩
     refine noCover_sound (n := 3) [3] [] noCover_3_odd a (by simp) (by decide) ?_
     intro m hm1 hm3
     obtain ⟨p, hp, hlt, hpn, hmod⟩ := ha m hm1 hm3
-    rw [rpow_log_two_div_log (by omega)] at hlt
+    rw [rpow_log_two_div_log (n := 3) (by omega)] at hlt
     have hp2 : 2 < p := by exact_mod_cast hlt
     exact Or.inr ⟨p, odd_prime_le_3 hp hp2 hpn, hmod⟩
 
 theorem epsilonFunction_five : epsilonFunction 5 = Real.log 2 / Real.log 5 := by
-  refine epsilonFunction_eq_log_two_div_log (by omega) ?_ ?_
+  refine epsilonFunction_eq_log_two_div_log (n := 5) (by omega) ?_ ?_
   · intro ε hε
-    have hpow : (5 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (by omega) hε
+    have hpow : (5 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (n := 5) (by omega) hε
     refine ⟨fun p => if p = 2 then 1 else if p = 3 then 2 else 4, fun m hm1 hm5 => ?_⟩
     interval_cases m
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨5, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨5, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
   · rintro ⟨a, ha⟩
     refine noCover_sound (n := 5) [3, 5] [] noCover_5_odd a (by simp) (by decide) ?_
     intro m hm1 hm5
     obtain ⟨p, hp, hlt, hpn, hmod⟩ := ha m hm1 hm5
-    rw [rpow_log_two_div_log (by omega)] at hlt
+    rw [rpow_log_two_div_log (n := 5) (by omega)] at hlt
     have hp2 : 2 < p := by exact_mod_cast hlt
     exact Or.inr ⟨p, odd_prime_le_5 hp hp2 hpn, hmod⟩
 
 theorem epsilonFunction_seven : epsilonFunction 7 = Real.log 2 / Real.log 7 := by
-  refine epsilonFunction_eq_log_two_div_log (by omega) ?_ ?_
+  refine epsilonFunction_eq_log_two_div_log (n := 7) (by omega) ?_ ?_
   · intro ε hε
-    have hpow : (7 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (by omega) hε
+    have hpow : (7 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (n := 7) (by omega) hε
     refine ⟨fun p => if p = 2 then 1 else if p = 3 then 2 else if p = 5 then 4 else 6,
       fun m hm1 hm7 => ?_⟩
     interval_cases m
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨5, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨7, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨5, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨7, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
   · rintro ⟨a, ha⟩
     refine noCover_sound (n := 7) [3, 5, 7] [] noCover_7_odd a (by simp) (by decide) ?_
     intro m hm1 hm7
     obtain ⟨p, hp, hlt, hpn, hmod⟩ := ha m hm1 hm7
-    rw [rpow_log_two_div_log (by omega)] at hlt
+    rw [rpow_log_two_div_log (n := 7) (by omega)] at hlt
     have hp2 : 2 < p := by exact_mod_cast hlt
     exact Or.inr ⟨p, odd_prime_le_9 hp hp2 (by omega), hmod⟩
 
 theorem epsilonFunction_eight : epsilonFunction 8 = Real.log 2 / Real.log 8 := by
-  refine epsilonFunction_eq_log_two_div_log (by omega) ?_ ?_
+  refine epsilonFunction_eq_log_two_div_log (n := 8) (by omega) ?_ ?_
   · intro ε hε
-    have hpow : (8 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (by omega) hε
+    have hpow : (8 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (n := 8) (by omega) hε
     refine ⟨fun p => if p = 2 then 0 else if p = 3 then 1 else if p = 5 then 3 else 5,
       fun m hm1 hm8 => ?_⟩
     interval_cases m
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨5, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨7, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨5, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨7, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
   · rintro ⟨a, ha⟩
     refine noCover_sound (n := 8) [3, 5, 7] [] noCover_8_odd a (by simp) (by decide) ?_
     intro m hm1 hm8
     obtain ⟨p, hp, hlt, hpn, hmod⟩ := ha m hm1 hm8
-    rw [rpow_log_two_div_log (by omega)] at hlt
+    rw [rpow_log_two_div_log (n := 8) (by omega)] at hlt
     have hp2 : 2 < p := by exact_mod_cast hlt
     exact Or.inr ⟨p, odd_prime_le_9 hp hp2 (by omega), hmod⟩
 
 theorem epsilonFunction_nine : epsilonFunction 9 = Real.log 2 / Real.log 9 := by
-  refine epsilonFunction_eq_log_two_div_log (by omega) ?_ ?_
+  refine epsilonFunction_eq_log_two_div_log (n := 9) (by omega) ?_ ?_
   · intro ε hε
-    have hpow : (9 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (by omega) hε
+    have hpow : (9 : ℝ) ^ ε < 2 := rpow_lt_two_of_lt_log_ratio (n := 9) (by omega) hε
     refine ⟨fun p => if p = 2 then 1 else if p = 3 then 2 else if p = 5 then 4 else 6,
       fun m hm1 hm9 => ?_⟩
     interval_cases m
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨5, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨7, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
-    · exact ⟨3, by norm_num, by push_cast; linarith, by omega, by decide⟩
-    · exact ⟨2, by norm_num, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨5, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨7, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
+    · exact ⟨3, by decide, by push_cast; linarith, by omega, by decide⟩
+    · exact ⟨2, by decide, by simpa using hpow, by omega, by decide⟩
   · rintro ⟨a, ha⟩
     refine noCover_sound (n := 9) [3, 5, 7] [] noCover_9_odd a (by simp) (by decide) ?_
     intro m hm1 hm9
     obtain ⟨p, hp, hlt, hpn, hmod⟩ := ha m hm1 hm9
-    rw [rpow_log_two_div_log (by omega)] at hlt
+    rw [rpow_log_two_div_log (n := 9) (by omega)] at hlt
     have hp2 : 2 < p := by exact_mod_cast hlt
     exact Or.inr ⟨p, odd_prime_le_9 hp hp2 (by omega), hmod⟩
 

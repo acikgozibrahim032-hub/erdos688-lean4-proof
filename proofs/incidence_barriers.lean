@@ -58,10 +58,10 @@ For `n ≥ 1`, `ε ≥ 1/3`, any residue choice `a : ℕ → ℕ`, and any two d
 theorem k23_free_primes {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : (1 : ℝ) / 3 ≤ ε)
     (a : ℕ → ℕ) {m₁ m₂ : ℕ}
     (hm₁1 : 1 ≤ m₁) (hm₁n : m₁ ≤ n) (hm₂1 : 1 ≤ m₂) (hm₂n : m₂ ≤ n) (hne : m₁ ≠ m₂) :
-    ((Finset.Icc 1 n).filter (fun p =>
+    ((Finset.Icc (1 : ℕ) n).filter (fun p : ℕ =>
       p.Prime ∧ (n : ℝ) ^ ε < (p : ℝ) ∧ a p ≡ m₁ [MOD p] ∧ a p ≡ m₂ [MOD p])).card ≤ 2 := by
   classical
-  set S := (Finset.Icc 1 n).filter (fun p =>
+  set S := (Finset.Icc (1 : ℕ) n).filter (fun p : ℕ =>
     p.Prime ∧ (n : ℝ) ^ ε < (p : ℝ) ∧ a p ≡ m₁ [MOD p] ∧ a p ≡ m₂ [MOD p])
   by_contra hgt
   push Not at hgt

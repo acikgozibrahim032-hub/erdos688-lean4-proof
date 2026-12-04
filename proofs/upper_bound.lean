@@ -1,14 +1,16 @@
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Unconditional Asymptotic Upper Bound `limsup ε_n ≤ e⁻¹` for Erdős Problem #688
@@ -24,6 +26,8 @@ unconditional asymptotic upper bound:
 * `limsup_epsilonFunction_le_exp_neg_one`:
   `Filter.limsup epsilonFunction Filter.atTop ≤ Real.exp (-1)`.
 -/
+
+@[expose] public section
 
 namespace Erdos688
 

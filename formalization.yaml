@@ -1,0 +1,86 @@
+version: "v0.4"
+
+project:
+  name: "erdos688-lean4-proof"
+  description: >-
+    A machine-checked Lean 4 formalization of Erdős's lower bound for Erdős Problem #688
+    ([Er80], p. 106): defining ε_n as the supremum of ε for which every integer in [1, n]
+    is covered by some congruence class a_p (mod p) over primes n^ε < p ≤ n, we prove
+    (log log log n) / (log log n) = O(ε_n) as n → ∞, matching the statement
+    Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o in Google DeepMind's
+    Formal Conjectures repository.
+  authors:
+    - "İbrahim Açıkgöz"
+  responsible_maintainers:
+    - "İbrahim Açıkgöz"
+  license: "MIT"
+
+sources:
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    id: "Ann. Discrete Math. 6 (1980), 89-115"
+    type: "article"
+    location: "p. 106"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #688"
+    id: "https://www.erdosproblems.com/688"
+    type: "web post"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/688.lean"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11A07"
+    - "11B25"
+
+status:
+  scope: >-
+    Proves the asymptotic lower bound (log log log n) / (log log n) = O(epsilonFunction n)
+    for Erdős Problem #688 using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+    The repository also contains an auxiliary file proofs/upper_bound.lean proving
+    limsup epsilonFunction ≤ exp (-1).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o"
+      file: "proofs/lower_bound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini"
+      framework: "AI-assisted formalization with human direction and Lean 4 CI verification"
+      prompting_notes: "Proof strategy, Lean 4 formalization, and refactoring iterated with AI assistance and verified with Lean 4."
+  notes: "All proofs are fully kernel-checked in Lean 4 with zero sorries and only standard axioms."
+
+review:
+  status: "self-assessed"
+  notes: "Verified via GitHub Actions Lean 4 build and Palomar Comparator/NanoDa preflight."
+
+alignment:
+  namespace: "Erdos688"
+  statements:
+    - source: "Erdős [Er80], p. 106: ε_n ≫ (log log log n) / (log log n)"
+      lean: "Erdos688.erdos_688.variants.lglglg_over_lglg_is_big_o"
+      module: "Solution"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/ErdosProblems/688.lean."

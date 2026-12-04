@@ -1,12 +1,18 @@
 name = "erdos688_lean4_proof"
 version = "0.1.0"
-defaultTargets = ["proofs"]
+defaultTargets = ["proofs", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
+git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
 
 [[lean_lib]]
 name = "proofs"
 globs = ["proofs.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,16 +1,18 @@
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Erdős Problem #688 (Lower Bound): `ε_n ≫ (log log log n) / (log log n)`
@@ -45,6 +47,8 @@ partition the primes in `(n ^ ε, n]` into four disjoint ranges using cutoffs
 open Real Filter
 open Finset
 open ArithmeticFunction hiding log id
+
+@[expose] public section
 
 namespace Erdos688
 

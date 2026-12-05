@@ -21,9 +21,9 @@ open Real Filter
 namespace Erdos688
 
 /--
-Define $\epsilon_n$ to be maximal such that there exists some choice of congruence class $a_p$
-for all primes $n^{\epsilon_n} < p \leq n$ such that every integer in $[1,n]$ satisfies at least
-one of the congruences $\equiv a_p \pmod p$.
+Define $\epsilon_n$ (`epsilonFunction n`) to be the supremum of all exponents $\varepsilon \in \mathbb{R}$
+such that there exists a choice of congruence classes $a_p$ for all primes $n^{\varepsilon} < p \leq n$
+covering every integer in $[1,n]$ by at least one congruence $\equiv a_p \pmod p$.
 -/
 def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
   ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
